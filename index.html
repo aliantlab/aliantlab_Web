@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0f10">
+  <meta name="description" content="Consultoría, implementación y formación en inteligencia artificial para empresas. Aliant Lab conecta la IA con el trabajo real de los equipos.">
+  <title>Aliant Lab — IA que se integra al trabajo</title>
+  <link rel="icon" type="image/svg+xml" href="assets/aliant-hex.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #292321;
+      --ink-soft: #493b3b;
+      --paper: #fffaf2;
+      --canvas: #f6eee2;
+      --panel: #3e2d37;
+      --muted: #746862;
+      --coral: #c15a4d;
+      --apricot: #e7a071;
+      --sage: #739681;
+      --plum: #402c3a;
+      --line: rgba(62, 45, 41, .16);
+      --gutter: clamp(24px, 6.2vw, 112px);
+      --serif: "Manrope", "DM Sans", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: var(--canvas); color: var(--ink); font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::selection { background: rgba(193, 90, 77, .3); color: var(--ink); }
+    .site-header {
+      position: absolute; z-index: 20; inset: 0 0 auto; display: flex; justify-content: space-between;
+      align-items: flex-start; padding: 30px var(--gutter); color: var(--paper);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; opacity: .96; }
+    .brand-mark { width: 27px; height: 31px; display: block; }
+    .brand-name { font: 700 14px/1 var(--serif); letter-spacing: -.035em; }
+    .nav { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .nav a, .eyebrow, .micro, .section-index { font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .nav a { color: rgba(255, 250, 242, .68); transition: color .3s; }
+    .nav a:hover, .nav a:focus-visible { color: var(--paper); }
+    .hero {
+      position: relative; min-height: max(760px, 100svh); overflow: hidden; display: flex; align-items: flex-end;
+      padding: 170px var(--gutter) 38px; isolation: isolate; color: var(--paper);
+      background:
+        radial-gradient(ellipse 62% 72% at 92% 20%, rgba(231, 160, 113, .57), transparent 62%),
+        radial-gradient(ellipse 62% 65% at 56% 97%, rgba(111, 145, 124, .42), transparent 67%),
+        radial-gradient(ellipse 48% 55% at 30% 20%, rgba(193, 90, 77, .46), transparent 67%),
+        linear-gradient(120deg, #342937 0%, #523541 52%, #735046 100%);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; z-index: -2; pointer-events: none; border-radius: 50%; filter: blur(4px);
+    }
+    .hero::before { width: 58vw; height: 58vw; min-width: 580px; min-height: 580px; right: -18vw; top: -24vw; background: rgba(255, 226, 181, .22); animation: drift 18s ease-in-out infinite alternate; }
+    .hero::after { width: 52vw; height: 40vw; min-width: 460px; right: 15%; bottom: -30vw; background: rgba(108, 150, 128, .26); animation: drift 23s ease-in-out -5s infinite alternate-reverse; }
+    .hero-art { position: absolute; z-index: -1; width: min(76vw, 1080px); height: auto; top: 7%; right: -4%; opacity: .78; mix-blend-mode: screen; }
+    .hero-art .orbit { fill: none; stroke: rgba(255, 245, 230, .22); stroke-width: .7; }
+    .hero-art .grid { fill: none; stroke: rgba(255, 240, 220, .055); stroke-width: .7; }
+    .hero-art .signal { fill: none; stroke: url(#signal); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 9 15; animation: signal-flow 22s linear infinite; }
+    .hero-art .signal.secondary { stroke: rgba(204, 226, 202, .76); stroke-width: 1.5; animation-duration: 27s; animation-direction: reverse; }
+    .hero-art .node { fill: rgba(64, 45, 58, .75); stroke: rgba(255, 248, 235, .62); stroke-width: 1; }
+    .hero-art .node-hot { fill: var(--apricot); stroke: #ffe0bd; stroke-width: 1.3; filter: url(#glow); }
+    .hero-art .node-mint { fill: #a8c3a5; stroke: #e6f2dc; stroke-width: 1.2; filter: url(#glow); }
+    .hero-art .core { fill: url(#core); stroke: rgba(255, 248, 235, .78); stroke-width: 1; }
+    .hero-art .core-mark { fill: none; stroke: rgba(255, 248, 235, .92); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .hero-copy { width: min(950px, 80%); position: relative; z-index: 2; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: currentColor; margin: 0 0 24px; opacity: .78; }
+    .eyebrow::before { content: ""; display: inline-block; width: 25px; height: 1px; background: var(--apricot); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); }
+    h1 { max-width: 960px; margin-bottom: 22px; font-size: clamp(54px, 8.6vw, 124px); line-height: .96; letter-spacing: -.085em; font-weight: 500; text-wrap: balance; }
+    h1 span { display: block; }
+    h1 .accent { color: #ffe2c4; }
+    .hero-desc { max-width: 465px; margin: 0; color: rgba(255, 248, 239, .8); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.7; }
+    .hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 32px; }
+    .button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding: 0 19px; border: 1px solid currentColor; border-radius: 999px; font-size: 12px; font-weight: 700; transition: background .3s, border .3s, color .3s, transform .3s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--apricot); border-color: var(--apricot); color: #382833; }
+    .button-primary:hover { background: #f5bc91; border-color: #f5bc91; }
+    .button-quiet { border-color: transparent; color: rgba(255, 250, 242, .82); }
+    .button-quiet:hover { color: var(--paper); }
+    .arrow { width: 17px; height: 17px; display: inline-block; transition: transform .3s; }
+    .button:hover .arrow { transform: translate(3px, -3px); }
+    .hero-foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 28px; display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid rgba(255, 250, 242, .2); color: rgba(255, 250, 242, .66); }
+    .hero-foot .micro { font-size: 9px; letter-spacing: .13em; }
+    .scroll-hint { display: inline-flex; align-items: center; gap: 10px; }
+    .scroll-hint svg { width: 13px; height: 13px; animation: nudge 1.8s ease-in-out infinite; }
+    .section { padding: clamp(100px, 15vw, 210px) var(--gutter); position: relative; }
+    .intro { display: grid; grid-template-columns: minmax(140px, .55fr) 1.45fr; gap: 5vw; align-items: start; background: radial-gradient(ellipse at 88% 8%, rgba(231, 160, 113, .2), transparent 37%), var(--canvas); }
+    .section-index { color: var(--coral); padding-top: 12px; }
+    .intro h2 { max-width: 1050px; margin: 0; font-size: clamp(38px, 6.2vw, 88px); line-height: 1.04; letter-spacing: -.075em; font-weight: 500; text-wrap: balance; }
+    .intro h2 em { color: #9a6b5d; font-style: normal; }
+    .intro-copy { max-width: 510px; grid-column: 2; margin-top: 34px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .signal-section { min-height: 94vh; display: grid; grid-template-columns: .88fr 1.12fr; gap: 6vw; align-items: center; overflow: hidden; isolation: isolate; color: var(--paper); background: #45303c; }
+    .signal-section::before, .signal-section::after { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 48% 52% 62% 38% / 52% 40% 60% 48%; filter: blur(2px); }
+    .signal-section::before { width: 62vw; aspect-ratio: 1; right: -18%; top: -24%; background: radial-gradient(circle at 38% 56%, rgba(239, 167, 114, .72), rgba(193, 90, 77, .13) 44%, transparent 67%); animation: breathe 15s ease-in-out infinite alternate; }
+    .signal-section::after { width: 52vw; aspect-ratio: 1; left: -19%; bottom: -43%; background: radial-gradient(circle, rgba(108, 151, 130, .64), transparent 65%); animation: drift 20s ease-in-out -8s infinite alternate; }
+    .signal-copy, .signal-map { position: relative; z-index: 1; }
+    .signal-copy h2 { margin: 20px 0; font-size: clamp(44px, 6.7vw, 92px); font-weight: 500; letter-spacing: -.08em; line-height: .99; }
+    .signal-copy p { max-width: 420px; color: rgba(255, 248, 239, .76); font-size: 16px; line-height: 1.8; }
+    .signal-map { width: 100%; max-width: 760px; justify-self: end; }
+    .signal-map .route { fill: none; stroke: rgba(255, 245, 230, .38); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2s cubic-bezier(.2,.7,.2,1); }
+    .signal-map.is-visible .route { stroke-dashoffset: 0; }
+    .signal-map .route-active { stroke: #ffd19e; stroke-width: 1.5; }
+    .signal-map .map-node { fill: rgba(63, 43, 57, .75); stroke: rgba(255, 246, 231, .56); stroke-width: 1; }
+    .signal-map .map-node.active { fill: var(--apricot); stroke: #ffe0bd; }
+    .signal-map .map-node.complete { fill: #a9c4a4; stroke: #e7f0df; }
+    .signal-map text { fill: rgba(255, 248, 239, .84); font: 600 11px "DM Sans", sans-serif; letter-spacing: 1.4px; }
+    .services { background: #fffaf2; padding-top: 130px; }
+    .services-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 55px; }
+    .services-heading h2 { max-width: 740px; margin: 15px 0 0; font-size: clamp(44px, 6.2vw, 86px); font-weight: 500; letter-spacing: -.08em; line-height: 1; }
+    .services-heading p { max-width: 350px; justify-self: end; margin: 0 0 7px; color: var(--muted); line-height: 1.7; }
+    .service-list { border-top: 1px solid var(--line); }
+    .service { display: grid; grid-template-columns: 90px minmax(210px, .8fr) 1fr 30px; gap: 20px; align-items: center; padding: 30px 6px; border-bottom: 1px solid var(--line); transition: padding .35s, background .35s, border-radius .35s; }
+    .service:hover { padding-left: 18px; padding-right: 18px; background: #f3e5d5; border-radius: 18px; }
+    .service-no { color: var(--coral); font: 600 12px var(--serif); }
+    .service h3 { margin: 0; font-size: clamp(21px, 2.25vw, 31px); font-weight: 500; letter-spacing: -.05em; }
+    .service p { max-width: 450px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .service-arrow { color: #9c7867; transition: color .3s, transform .3s; }
+    .service:hover .service-arrow { color: var(--coral); transform: translate(3px, -3px); }
+    .method { background: #eadbca; color: #302724; }
+    .method .section-index, .method .eyebrow { color: #7f5c51; }
+    .method .eyebrow::before { background: var(--coral); }
+    .method-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 80px; }
+    .method h2 { max-width: 820px; margin: 16px 0 0; font-size: clamp(45px, 7vw, 100px); font-weight: 500; letter-spacing: -.08em; line-height: .98; }
+    .method-head p { max-width: 290px; margin: 0 0 7px; color: #6f6259; line-height: 1.7; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(48, 39, 36, .24); }
+    .step { position: relative; padding: 25px 26px 0 0; min-height: 210px; border-right: 1px solid rgba(48, 39, 36, .16); }
+    .step + .step { padding-left: 24px; }
+    .step:last-child { border-right: 0; }
+    .step-number { display: block; margin-bottom: 48px; color: var(--coral); font: 600 12px var(--serif); }
+    .step h3 { margin: 0 0 10px; font: 600 19px var(--serif); letter-spacing: -.04em; }
+    .step p { max-width: 220px; margin: 0; color: #71655e; font-size: 13px; line-height: 1.7; }
+    .adoption { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8vw; align-items: center; background: radial-gradient(ellipse at 12% 92%, rgba(115, 150, 129, .22), transparent 36%), #f6eee2; }
+    .adoption h2 { margin: 18px 0 23px; font-size: clamp(45px, 6.6vw, 90px); line-height: .98; letter-spacing: -.08em; font-weight: 500; }
+    .adoption-copy > p { max-width: 440px; color: var(--muted); line-height: 1.8; }
+    .adoption-visual { min-height: 410px; position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(79, 61, 55, .16); border-radius: 42% 58% 45% 55% / 50% 43% 57% 50%; background: radial-gradient(ellipse at 65% 35%, rgba(231, 160, 113, .6), transparent 42%), radial-gradient(ellipse at 32% 75%, rgba(115, 150, 129, .52), transparent 48%), #e8d9ca; }
+    .adoption-visual::before, .adoption-visual::after { content: ""; position: absolute; border: 1px solid rgba(70, 51, 54, .22); border-radius: 50%; width: 64%; aspect-ratio: 1; animation: breathe 12s ease-in-out infinite alternate; }
+    .adoption-visual::after { width: 82%; animation-delay: -6s; }
+    .adoption-center { position: relative; z-index: 2; width: 122px; height: 140px; display: grid; place-items: center; background: var(--coral); clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); box-shadow: 0 18px 55px rgba(105, 49, 53, .28); }
+    .adoption-center svg { width: 41px; }
+    .orbit-label { position: absolute; z-index: 3; display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid rgba(70, 51, 54, .16); border-radius: 999px; background: rgba(255, 250, 242, .68); backdrop-filter: blur(10px); color: #493a36; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+    .orbit-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); box-shadow: 0 0 12px rgba(85, 126, 108, .7); }
+    .orbit-label.one { top: 18%; left: 10%; } .orbit-label.two { top: 20%; right: 9%; } .orbit-label.three { bottom: 18%; left: 22%; } .orbit-label.four { bottom: 16%; right: 13%; }
+    .final-cta { padding-top: 155px; padding-bottom: 80px; overflow: hidden; isolation: isolate; text-align: center; color: var(--paper); background: radial-gradient(ellipse at 50% 0%, rgba(231, 160, 113, .5), transparent 45%), radial-gradient(ellipse at 86% 85%, rgba(115, 150, 129, .38), transparent 42%), #3c2b35; }
+    .final-cta::before { content: ""; position: absolute; z-index: -1; width: 54vw; min-width: 430px; aspect-ratio: 1; left: -18%; bottom: -65%; border-radius: 50%; background: rgba(193, 90, 77, .38); filter: blur(8px); animation: drift 19s ease-in-out infinite alternate; }
+    .final-cta .eyebrow { justify-content: center; }
+    .final-cta h2 { max-width: 1020px; margin: 0 auto 24px; font-size: clamp(52px, 8.8vw, 122px); line-height: .96; font-weight: 500; letter-spacing: -.09em; text-wrap: balance; }
+    .final-cta > p { max-width: 440px; margin: 0 auto 34px; color: rgba(255, 248, 239, .76); line-height: 1.75; }
+    .final-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .final-cta .button:not(.button-primary) { color: var(--paper); border-color: rgba(255, 250, 242, .5); }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px var(--gutter); border-top: 1px solid var(--line); background: var(--canvas); color: #786a62; }
+    footer .micro { font-size: 9px; letter-spacing: .12em; }
+    footer .brand-mark path:first-child { stroke: var(--coral); }
+    footer .brand-mark path:not(:first-child) { stroke: var(--ink); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @keyframes signal-flow { to { stroke-dashoffset: -480; } }
+    @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+    @keyframes drift { to { transform: translate3d(-4%, 5%, 0) scale(1.08); } }
+    @keyframes breathe { to { transform: scale(1.1) rotate(5deg); border-radius: 56% 44% 42% 58% / 44% 56% 44% 56%; } }
+    @media (min-width: 1500px) { .hero-art { right: 2%; width: min(72vw, 1220px); } }
+    @media (max-width: 760px) {
+      :root { --gutter: 23px; }
+      .site-header { padding-top: 22px; align-items: center; } .brand-mark { width: 23px; height: 27px; }
+      .nav { flex-direction: row; gap: 14px; } .nav a { font-size: 8px; letter-spacing: .1em; }
+      .hero { min-height: max(720px, 100svh); padding-top: 145px; padding-bottom: 118px; }
+      .hero-art { width: 135vw; top: 12%; right: -43%; opacity: .58; } .hero-copy { width: 100%; }
+      h1 { font-size: clamp(55px, 13.5vw, 88px); } .hero-desc { max-width: 360px; font-size: 15px; }
+      .hero-actions { gap: 7px; flex-wrap: wrap; } .button { min-height: 47px; padding: 0 14px; font-size: 11px; }
+      .hero-foot { bottom: 20px; } .hero-foot .micro { font-size: 8px; }
+      .section { padding-top: 105px; padding-bottom: 105px; }
+      .intro { grid-template-columns: 1fr; gap: 24px; } .intro h2 { font-size: clamp(43px, 11vw, 70px); }
+      .intro-copy { grid-column: 1; margin-top: 0; }
+      .signal-section { min-height: auto; grid-template-columns: 1fr; gap: 20px; } .signal-map { max-width: 600px; margin: 20px auto 0; } .signal-map text { font-size: 10px; }
+      .services-heading { grid-template-columns: 1fr; gap: 18px; margin-bottom: 34px; } .services-heading h2 { font-size: clamp(45px, 11vw, 70px); } .services-heading p { justify-self: start; }
+      .service { grid-template-columns: 38px 1fr 18px; gap: 10px; padding: 23px 2px; } .service h3 { font-size: 21px; } .service p { grid-column: 2 / 3; font-size: 13px; } .service-arrow { grid-column: 3; grid-row: 1; }
+      .method-head { display: block; margin-bottom: 52px; } .method h2 { font-size: clamp(46px, 11vw, 72px); margin-bottom: 23px; }
+      .steps { grid-template-columns: 1fr 1fr; } .step { min-height: 190px; padding-top: 20px; } .step:nth-child(2) { border-right: 0; } .step:nth-child(3) { padding-left: 0; border-top: 1px solid rgba(48, 39, 36, .16); } .step:nth-child(4) { border-top: 1px solid rgba(48, 39, 36, .16); } .step-number { margin-bottom: 28px; }
+      .adoption { grid-template-columns: 1fr; gap: 42px; } .adoption-visual { min-height: 340px; } .orbit-label { font-size: 10px; padding: 8px 9px; }
+      .final-cta { padding-top: 110px; } footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 390px) { .nav { gap: 9px; } .nav a { font-size: 7px; } .brand-name { font-size: 12px; } .hero-foot .micro:last-child { display: none; } .orbit-label { font-size: 9px; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; } .signal-map .route { stroke-dashoffset: 0; }
+    }
+
+    /* Official wordmarks and scroll-scene treatment */
+    .brand { gap: 0; }
+    .brand-logo { display: block; width: clamp(148px, 13vw, 188px); height: auto; }
+    footer .brand-logo { width: 148px; }
+    .scene-hero { min-height: max(760px, 100svh); }
+    .signal-map .route { stroke-dashoffset: 0; transition: none; }
+    .signal-map.is-visible .route { stroke-dashoffset: 0; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .method .steps { position: relative; }
+    .method-progress { position: absolute; z-index: 2; top: -1px; left: 0; width: 100%; height: 2px; transform: scaleX(1); transform-origin: left center; background: linear-gradient(90deg, var(--coral), var(--apricot) 52%, var(--sage)); pointer-events: none; }
+    .step::before { content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 2px; transform: scaleX(0); transform-origin: left center; background: var(--coral); transition: transform .35s ease; }
+    .step.is-complete::before, .step.is-active::before { transform: scaleX(1); }
+    .step.is-active { background: rgba(255, 250, 242, .24); }
+    .step.is-active .step-number { color: #a54f45; }
+    .adoption-visual { perspective: 900px; }
+    .adoption-center { transform-style: preserve-3d; }
+    .adoption-core { display: block; width: 17px; height: 17px; border-radius: 50%; background: #fffaf2; box-shadow: 0 0 0 8px rgba(255, 250, 242, .14), 0 0 30px rgba(255, 250, 242, .72); }
+    .orbit-label { transform-origin: center; }
+    .final-cta > *:not(.cta-field) { position: relative; z-index: 1; }
+    .final-cta h2 { overflow: hidden; }
+    .cta-line { display: block; }
+    .cta-field { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+    .cta-field span { position: absolute; display: block; border: 1px solid rgba(255, 250, 242, .18); border-radius: 50%; }
+    .cta-field .field-ring-a { width: min(74vw, 980px); aspect-ratio: 1; top: -54%; left: 50%; transform: translateX(-50%); }
+    .cta-field .field-ring-b { width: min(56vw, 730px); aspect-ratio: 1; bottom: -42%; left: -8%; border-color: rgba(231, 160, 113, .34); }
+    .cta-field .field-ring-c { width: min(34vw, 460px); aspect-ratio: 1; top: 18%; right: -16%; border-color: rgba(115, 150, 129, .42); }
+    .motion-ready .hero-art, .motion-ready .signal-map, .motion-ready .adoption-visual, .motion-ready .cta-field { will-change: transform, opacity; }
+    @media (max-width: 760px) {
+      .site-header .brand-logo { width: 142px; }
+      footer .brand-logo { width: 138px; }
+      .method-progress { display: none; }
+      .step::before { display: none; }
+      .cta-field .field-ring-a { width: 126vw; }
+      .cta-field .field-ring-b { width: 98vw; }
+      .cta-field .field-ring-c { width: 72vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .method-progress { transform: scaleX(1) !important; }
+      .step::before { transform: scaleX(1) !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Aliant Lab, inicio">
+      <img class="brand-logo" src="assets/aliant-lab-logo-dark.svg" alt="Aliant Lab">
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#enfoque">Enfoque</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">Método</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero scene-hero" id="inicio" aria-labelledby="hero-title">
+      <svg class="hero-art" viewBox="0 0 900 690" role="img" aria-label="Una red de procesos se conecta alrededor de un núcleo de inteligencia artificial">
+        <defs>
+          <linearGradient id="signal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#C15A4D"/><stop offset=".55" stop-color="#FFFAF2" stop-opacity=".76"/><stop offset="1" stop-color="#739681"/></linearGradient>
+          <radialGradient id="core"><stop stop-color="#6b4a49"/><stop offset="1" stop-color="#392c34"/></radialGradient>
+          <filter id="glow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse class="orbit" cx="498" cy="349" rx="390" ry="206" transform="rotate(-24 498 349)"/>
+        <ellipse class="orbit" cx="498" cy="349" rx="335" ry="165" transform="rotate(30 498 349)"/>
+        <path class="grid" d="M102 352h730M496 42v614M210 130l574 445M210 565l574-430"/>
+        <path class="signal" d="M68 438C180 438 186 242 328 242s147 214 281 214 139-173 239-173"/>
+        <path class="signal secondary" d="M106 184c102 0 120 212 236 212s161-124 259-124 132 121 269 121"/>
+        <path class="signal" d="M184 590c85-82 83-214 195-214s116 102 211 102 121-188 259-188"/>
+        <path class="grid" d="m244 230 508 291m-500 15 514-310M380 78l217 548M625 82 354 626"/>
+        <circle class="node" cx="178" cy="438" r="8"/><circle class="node-hot" cx="328" cy="242" r="7"/>
+        <circle class="node" cx="609" cy="456" r="9"/><circle class="node-mint" cx="848" cy="283" r="7"/>
+        <circle class="node" cx="342" cy="396" r="6"/><circle class="node" cx="601" cy="272" r="6"/>
+        <circle class="node" cx="381" cy="376" r="7"/><circle class="node" cx="590" cy="478" r="5"/>
+        <path class="core" d="m496 267 70 40v81l-70 41-70-41v-81l70-40Z"/>
+        <circle cx="496" cy="349" r="137" fill="none" stroke="rgba(241,241,240,.08)"/>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow">Inteligencia artificial aplicada · Colombia</p>
+        <h1 id="hero-title"><span>La IA,</span><span class="accent">integrada a</span><span>tu trabajo real.</span></h1>
+        <p class="hero-desc">Consultoría, automatización y formación para que la inteligencia artificial tenga un lugar útil en tu empresa.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#contacto">Hablemos de tu empresa <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="button button-quiet" href="#enfoque">Descubre el enfoque <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <span class="micro scroll-hint"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11m0 0 4-4m-4 4-4-4" stroke="currentColor"/></svg>Desliza para explorar</span>
+        <span class="micro">Estrategia · Implementación · Adopción</span>
+      </div>
+    </section>
+
+    <section class="section intro" id="enfoque">
+      <span class="section-index reveal">01 / Enfoque</span>
+      <div>
+        <h2 class="reveal">La tecnología importa.<br><em>El cambio ocurre en el trabajo.</em></h2>
+        <p class="intro-copy reveal">La IA no transforma una empresa por sí sola. Primero entendemos cómo trabaja tu equipo; luego conectamos datos, procesos y herramientas para resolver problemas concretos.</p>
+      </div>
+    </section>
+
+    <section class="section signal-section scene-connection" aria-labelledby="signal-title">
+      <div class="signal-copy reveal">
+        <p class="eyebrow">De silos a sistemas</p>
+        <h2 id="signal-title">Conectar.<br>Automatizar.<br>Avanzar.</h2>
+        <p>La información deja de quedarse en tareas aisladas. Diseñamos flujos donde personas y tecnología trabajan con más claridad.</p>
+      </div>
+      <svg class="signal-map" viewBox="0 0 720 420" role="img" aria-label="Flujo conectado desde los datos hasta las decisiones">
+        <path class="route" pathLength="1" d="M64 206H220c50 0 50-95 104-95h66c45 0 39 95 89 95h177"/>
+        <path class="route route-active" pathLength="1" d="M64 206H220c50 0 50-95 104-95h66c45 0 39 95 89 95h177" style="transition-delay:.25s"/>
+        <path class="route" pathLength="1" d="M64 206h165c48 0 48 96 96 96h65c47 0 43-96 90-96h176" style="transition-delay:.45s"/>
+        <path class="route" pathLength="1" d="M229 206v-95m96 190v-95m154 0v-95" style="transition-delay:.65s"/>
+        <circle class="map-node complete" cx="64" cy="206" r="8"/><circle class="map-node" cx="229" cy="206" r="7"/>
+        <circle class="map-node active" cx="325" cy="111" r="8"/><circle class="map-node" cx="325" cy="302" r="7"/>
+        <circle class="map-node" cx="479" cy="206" r="7"/><circle class="map-node complete" cx="656" cy="206" r="8"/>
+        <text x="64" y="246" text-anchor="middle">DATOS</text><text x="229" y="176" text-anchor="middle">PROCESO</text>
+        <text x="325" y="77" text-anchor="middle">IA</text><text x="325" y="342" text-anchor="middle">EQUIPO</text>
+        <text x="479" y="176" text-anchor="middle">FLUJO</text><text x="656" y="246" text-anchor="middle">DECISIÓN</text>
+      </svg>
+    </section>
+
+    <section class="section services scene-services" id="servicios">
+      <div class="services-heading">
+        <div>
+          <p class="eyebrow">Lo que hacemos</p>
+          <h2 class="reveal">IA útil.<br>Desde el primer paso.</h2>
+        </div>
+        <p class="reveal">Acompañamos a tu empresa desde la oportunidad inicial hasta la adopción de nuevas formas de trabajo.</p>
+      </div>
+      <div class="service-list">
+        <article class="service service-stage"><span class="service-no">01</span><h3>Consultoría en IA</h3><p>Encontramos oportunidades reales, priorizamos procesos y trazamos una ruta clara de implementación.</p><span class="service-arrow" aria-hidden="true">↗</span></article>
+        <article class="service service-stage"><span class="service-no">02</span><h3>Automatización inteligente</h3><p>Reducimos tareas manuales conectando tus herramientas, datos y flujos de trabajo.</p><span class="service-arrow" aria-hidden="true">↗</span></article>
+        <article class="service service-stage"><span class="service-no">03</span><h3>Formación y adopción</h3><p>Preparamos a los equipos para usar IA con confianza, criterio y propósito.</p><span class="service-arrow" aria-hidden="true">↗</span></article>
+      </div>
+    </section>
+
+    <section class="section method scene-method" id="metodo">
+      <div class="method-head">
+        <div><p class="eyebrow">Una ruta a tu medida</p><h2 class="reveal">De la pregunta<br>a la práctica.</h2></div>
+        <p class="reveal">Sin fórmulas prefabricadas. Cada proyecto parte de las necesidades, capacidades y objetivos de tu empresa.</p>
+      </div>
+      <div class="steps">
+        <div class="method-progress" aria-hidden="true"></div>
+        <article class="step timeline-step"><span class="step-number">01 / Escuchar</span><h3>Entender el contexto</h3><p>Conocemos al equipo, sus retos y cómo funciona hoy la operación.</p></article>
+        <article class="step timeline-step"><span class="step-number">02 / Enfocar</span><h3>Elegir lo importante</h3><p>Identificamos procesos con potencial y definimos qué vale la pena cambiar.</p></article>
+        <article class="step timeline-step"><span class="step-number">03 / Construir</span><h3>Integrar la solución</h3><p>Diseñamos, implementamos y conectamos IA a los sistemas de trabajo.</p></article>
+        <article class="step timeline-step"><span class="step-number">04 / Adoptar</span><h3>Aprender en equipo</h3><p>Acompañamos la formación y el uso responsable en el día a día.</p></article>
+      </div>
+    </section>
+
+    <section class="section adoption scene-adoption">
+      <div class="adoption-copy">
+        <p class="eyebrow">Personas + procesos + tecnología</p>
+        <h2>La IA funciona mejor cuando todos la entienden.</h2>
+        <p>Por eso la adopción hace parte de cada implementación. La tecnología debe servirle a las personas que hacen el trabajo, no convertirse en otra barrera.</p>
+      </div>
+      <div class="adoption-visual" role="img" aria-label="Personas, datos y procesos conectados alrededor de una inteligencia compartida">
+        <span class="orbit-label one">Personas</span><span class="orbit-label two">Datos</span>
+        <span class="orbit-label three">Procesos</span><span class="orbit-label four">Tecnología</span>
+        <div class="adoption-center" aria-hidden="true"><span class="adoption-core"></span></div>
+      </div>
+    </section>
+
+    <section class="section final-cta scene-final" id="contacto">
+      <div class="cta-field" aria-hidden="true"><span class="field-ring-a"></span><span class="field-ring-b"></span><span class="field-ring-c"></span></div>
+      <p class="eyebrow">El siguiente paso empieza aquí</p>
+      <h2 aria-label="Hablemos de lo que tu empresa necesita."><span class="cta-line">Hablemos de lo que</span><span class="cta-line">tu empresa necesita.</span></h2>
+      <p>Cuéntanos qué proceso te gustaría mejorar. Juntos encontramos el punto de partida.</p>
+      <div class="final-actions">
+        <a class="button button-primary" href="https://wa.me/573195653135" target="_blank" rel="noreferrer">Escribir por WhatsApp <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a class="button" href="mailto:servicio@aliantlab.com">Enviar un correo <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#inicio" aria-label="Aliant Lab, inicio"><img class="brand-logo" src="assets/aliant-lab-logo.svg" alt="Aliant Lab"></a><span class="micro">Inteligencia artificial con propósito · Colombia</span><span class="micro">© <span id="year"></span> Aliant Lab</span></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelector("#year").textContent = new Date().getFullYear();
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const desktop = window.matchMedia("(min-width: 761px)");
+      if (reducedMotion.matches || !desktop.matches || !window.gsap || !window.ScrollTrigger) return;
+
+      const { gsap, ScrollTrigger } = window;
+      gsap.registerPlugin(ScrollTrigger);
+      document.documentElement.classList.add("motion-ready");
+
+      const hero = document.querySelector(".scene-hero");
+      const connection = document.querySelector(".scene-connection");
+      const method = document.querySelector(".scene-method");
+      const adoption = document.querySelector(".scene-adoption");
+      const finalScene = document.querySelector(".scene-final");
+      const steps = gsap.utils.toArray(".timeline-step");
+
+      gsap.timeline()
+        .from(".hero .eyebrow", { y: 22, autoAlpha: 0, duration: .7, ease: "power3.out" })
+        .from(".hero h1 span", { yPercent: 115, autoAlpha: 0, stagger: .11, duration: .92, ease: "power4.out" }, "-=.35")
+        .from(".hero-desc, .hero-actions, .hero-foot", { y: 26, autoAlpha: 0, stagger: .1, duration: .68, ease: "power3.out" }, "-=.48");
+
+      gsap.timeline({
+        scrollTrigger: { trigger: hero, start: "top top", end: "+=115%", pin: true, scrub: .72, anticipatePin: 1, invalidateOnRefresh: true }
+      })
+        .to(".hero-art", { xPercent: -10, yPercent: 14, scale: .82, rotate: -4, ease: "none" }, 0)
+        .to(".hero-copy", { yPercent: -15, autoAlpha: .18, scale: .98, ease: "none" }, 0)
+        .to(".hero-foot", { y: 28, autoAlpha: 0, ease: "none" }, .06);
+
+      gsap.timeline({
+        scrollTrigger: { trigger: ".intro", start: "top 78%", end: "bottom 50%", scrub: .7 }
+      })
+        .from(".intro .section-index", { x: -32, autoAlpha: 0, ease: "none" }, 0)
+        .from(".intro h2", { y: 78, autoAlpha: 0, ease: "none" }, .06)
+        .from(".intro-copy", { y: 42, autoAlpha: 0, ease: "none" }, .28);
+
+      const routes = gsap.utils.toArray(".signal-map .route");
+      const mapNodes = gsap.utils.toArray(".signal-map .map-node");
+      gsap.timeline({
+        scrollTrigger: { trigger: connection, start: "top 74%", end: "bottom 38%", scrub: .75, invalidateOnRefresh: true }
+      })
+        .from(".signal-copy > *", { y: 55, autoAlpha: 0, stagger: .13, ease: "none" }, 0)
+        .fromTo(routes, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .72, stagger: .11, ease: "none" }, .08)
+        .from(mapNodes, { scale: .18, autoAlpha: 0, transformOrigin: "50% 50%", stagger: .08, ease: "none" }, .24)
+        .from(".signal-map text", { y: 14, autoAlpha: 0, stagger: .05, ease: "none" }, .38);
+
+      gsap.timeline({
+        scrollTrigger: { trigger: ".scene-services", start: "top 76%", end: "bottom 44%", scrub: .68 }
+      })
+        .from(".services-heading > *", { y: 54, autoAlpha: 0, stagger: .15, ease: "none" }, 0)
+        .from(".service-stage", { y: 82, autoAlpha: 0, clipPath: "inset(0 0 100% 0)", stagger: .17, ease: "none" }, .2);
+
+      const setActiveStep = (progress) => {
+        const activeIndex = Math.min(steps.length - 1, Math.floor(progress * steps.length));
+        steps.forEach((step, index) => {
+          step.classList.toggle("is-active", index === activeIndex);
+          step.classList.toggle("is-complete", index < activeIndex);
+        });
+      };
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: method,
+          start: "top 70%",
+          end: "bottom 40%",
+          scrub: .72,
+          onUpdate: (self) => setActiveStep(self.progress)
+        }
+      })
+        .from(".method-head > *", { y: 58, autoAlpha: 0, stagger: .16, ease: "none" }, 0)
+        .fromTo(".method-progress", { scaleX: 0 }, { scaleX: 1, ease: "none" }, .08)
+        .from(".timeline-step", { y: 44, autoAlpha: .28, stagger: .18, ease: "none" }, .16);
+
+      gsap.timeline({
+        scrollTrigger: { trigger: adoption, start: "top 74%", end: "bottom 42%", scrub: .8 }
+      })
+        .from(".adoption-copy > *", { y: 52, autoAlpha: 0, stagger: .13, ease: "none" }, 0)
+        .from(".adoption-visual", { scale: .84, rotate: -5, autoAlpha: 0, ease: "none" }, .08)
+        .fromTo(".orbit-label.one", { x: -76, y: 42, rotate: -9 }, { x: 34, y: -19, rotate: 4, ease: "none" }, .14)
+        .fromTo(".orbit-label.two", { x: 68, y: 36, rotate: 8 }, { x: -28, y: 20, rotate: -4, ease: "none" }, .14)
+        .fromTo(".orbit-label.three", { x: -48, y: -48, rotate: 6 }, { x: 27, y: 23, rotate: -3, ease: "none" }, .14)
+        .fromTo(".orbit-label.four", { x: 52, y: -34, rotate: -7 }, { x: -22, y: -25, rotate: 4, ease: "none" }, .14)
+        .to(".adoption-center", { rotate: 18, scale: 1.12, ease: "none" }, .18);
+
+      gsap.timeline({
+        scrollTrigger: { trigger: finalScene, start: "top 78%", end: "bottom 48%", scrub: .78 }
+      })
+        .from(".final-cta .eyebrow", { y: 28, autoAlpha: 0, ease: "none" }, 0)
+        .from(".final-cta .cta-line", { yPercent: 112, autoAlpha: 0, stagger: .14, ease: "none" }, .08)
+        .from(".final-cta > p:not(.eyebrow), .final-actions", { y: 30, autoAlpha: 0, stagger: .12, ease: "none" }, .3)
+        .to(".field-ring-a", { scale: 1.12, rotate: 12, ease: "none" }, 0)
+        .to(".field-ring-b", { xPercent: 24, yPercent: -16, rotate: -9, ease: "none" }, 0)
+        .to(".field-ring-c", { xPercent: -32, yPercent: 18, rotate: 16, ease: "none" }, 0);
+
+      window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+    });
+  </script>
+</body>
+</html>

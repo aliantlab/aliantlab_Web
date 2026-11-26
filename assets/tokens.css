@@ -1,0 +1,14 @@
+/* Aliant Lab — Design Tokens */
+:root {
+  --coral: #C54B52;
+  --mint: #1A9381;
+  --ink: #484849;
+  --paper: #F1F1F0;
+  --black: #0E0F10;
+  --dim: rgba(241,241,240,0.55);
+  --line: rgba(197,75,82,0.15);
+  --glow-coral: rgba(197,75,82,0.4);
+  --glow-mint: rgba(26,147,129,0.3);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
